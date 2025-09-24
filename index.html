@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Express: X, CH, S, J, G - Para a Prova!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #ff6b6b;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .nav-tab {
+            padding: 12px 25px;
+            margin: 5px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        .nav-tab.active {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        .content-section {
+            display: none;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        h2 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff6b6b;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin: 15px 0 10px 0;
+        }
+        .rule-box {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .example {
+            background: #e8f4fc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .warning {
+            background: #ffeaa7;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #fdcb6e;
+        }
+        .quiz-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            background: #e9ecef;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            padding: 12px 25px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            display: none;
+        }
+        .correct {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .dica-mestre {
+            background: #ffeaa7;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px dashed #fdcb6e;
+            font-weight: bold;
+        }
+        .memory-trick {
+            background: #a29bfe;
+            color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .nav-tab {
+                margin: 3px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Aula Express: X, CH, S, J, G</h1>
+            <p class="subtitle">Tudo que você PRECISA saber para a prova bimestral!</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('x-ch')">X e CH</div>
+            <div class="nav-tab" onclick="showSection('s-z')">S e Z</div>
+            <div class="nav-tab" onclick="showSection('j-g')">J e G</div>
+            <div class="nav-tab" onclick="showSection('quiz')">Quiz Final</div>
+        </div>
+        
+        <!-- SEÇÃO X e CH -->
+        <div class="content-section active" id="x-ch">
+            <h2>🔍 X vs CH - O Desafio</h2>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO X (Som de CH - "SH")</h3>
+                <p>Use X quando a palavra se encaixar nestes casos:</p>
+                <div class="example">
+                    <strong>Início da palavra:</strong> xícara, xale, xadrez<br>
+                    <strong>Depois de "ME" e "EN":</strong> mexer, enxada, enxame<br>
+                    <strong>Palavras indígenas:</strong> xuxu, abacaxi
+                </div>
+            </div>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO CH</h3>
+                <p>É mais simples: sempre tem som de "X" (SH)</p>
+                <div class="example">
+                    <strong>Exemplos:</strong> chave, chocolate, chuva, cheiro
+                </div>
+            </div>
+            
+            <div class="dica-mestre">
+                💡 <strong>DICA DE MESTRE:</strong> Se não for início de palavra nem tiver "ME"/"EN" antes, provavelmente é CH!
+            </div>
+            
+            <div class="memory-trick">
+                🧠 <strong>MACETE:</strong> "MEXer no ENXame dá trabalho!" - Lembre que depois de ME e EN vem X!
+            </div>
+        </div>
+        
+        <!-- SEÇÃO S e Z -->
+        <div class="content-section" id="s-z">
+            <h2>🔊 S vs Z - O Som que Engana</h2>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO S (Som de "Z")</h3>
+                <p>O S tem som de Z quando está ENTRE VOGAIS</p>
+                <div class="example">
+                    <strong>Exemplos:</strong> casa, rosa, besouro, paraíso
+                </div>
+            </div>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO SS (Som de "S")</h3>
+                <p>Use SS para manter o som de S entre vogais</p>
+                <div class="example">
+                    <strong>Exemplos:</strong> passo, missa, osso, assado
+                </div>
+            </div>
+            
+            <div class="warning">
+                ⚠️ <strong>ATENÇÃO:</strong> O Z soa sempre como Z. A confusão é entre S (que vira Z) e SS (que mantém S).
+            </div>
+            
+            <div class="memory-trick">
+                🧠 <strong>MACETE:</strong> "Entre duas vogais, o S fica Zangado!" - S entre vogais = som de Z.
+            </div>
+        </div>
+        
+        <!-- SEÇÃO J e G -->
+        <div class="content-section" id="j-g">
+            <h2>🎯 J vs G - A Escolha Certa</h2>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO G (Som de "J")</h3>
+                <p>Use G com som de J APENAS antes de E e I</p>
+                <div class="example">
+                    <strong>Exemplos:</strong> gente, gelo, girassol, magia
+                </div>
+            </div>
+            
+            <div class="rule-box">
+                <h3>📚 REGRA DO J</h3>
+                <p>Use J com som de J antes de A, O, U e também E, I (quando não aceitar G)</p>
+                <div class="example">
+                    <strong>Exemplos:</strong> jaula, jogo, juiz, jeito, jiló
+                </div>
+            </div>
+            
+            <div class="dica-mestre">
+                💡 <strong>DICA DE MESTRE:</strong> Tente colocar o G na palavra. Se soar errado ("geito"❌), é porque é com J ("jeito"✅).
+            </div>
+            
+            <div class="memory-trick">
+                🧠 <strong>MACETE:</strong> "GEnte GInta GElo" - G só faz som de J com E e I!
+            </div>
+        </div>
+        
+        <!-- SEÇÃO QUIZ -->
+        <div class="content-section" id="quiz">
+            <h2>🎯 Quiz Final - Hora da Verdade!</h2>
+            <p>Responda estas 10 questões para testar seu conhecimento:</p>
+            
+            <div class="quiz-section">
+                <div class="question">
+                    <p>1. Complete: ____ícara (X ou CH)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="x"> X</label>
+                        <label><input type="radio" name="q1" value="ch"> CH</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>2. Complete: en____ada (X ou CH)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="x"> X</label>
+                        <label><input type="radio" name="q2" value="ch"> CH</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>3. Complete: ____uva (X ou CH)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="x"> X</label>
+                        <label><input type="radio" name="q3" value="ch"> CH</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>4. Complete: ca__a (S ou Z)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="s"> S</label>
+                        <label><input type="radio" name="q4" value="z"> Z</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>5. Complete: pa__o (S ou SS)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="s"> S</label>
+                        <label><input type="radio" name="q5" value="ss"> SS</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>6. Complete: __ente (G ou J)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="g"> G</label>
+                        <label><input type="radio" name="q6" value="j"> J</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>7. Complete: __ogo (G ou J)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="g"> G</label>
+                        <label><input type="radio" name="q7" value="j"> J</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>8. Complete: __eito (G ou J)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="g"> G</label>
+                        <label><input type="radio" name="q8" value="j"> J</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>9. Qual está correta?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="x"> Xocolate</label>
+                        <label><input type="radio" name="q9" value="ch"> Chocolate</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>10. Qual está correta?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="g"> Geito</label>
+                        <label><input type="radio" name="q10" value="j"> Jeito</label>
+                    </div>
+                </div>
+                
+                <button onclick="checkQuiz()">📊 Verificar Resultado</button>
+                <button onclick="resetQuiz()">🔄 Refazer Quiz</button>
+                
+                <div class="result" id="quiz-result">
+                    <h3>Seu Resultado:</h3>
+                    <p id="score"></p>
+                    <div id="corrections"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar seção selecionada
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Atualizar abas de navegação
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Encontrar e ativar a aba correspondente
+            const tabs = document.querySelectorAll('.nav-tab');
+            for (let i = 0; i < tabs.length; i++) {
+                if (tabs[i].getAttribute('onclick').includes(sectionId)) {
+                    tabs[i].classList.add('active');
+                    break;
+                }
+            }
+        }
+
+        // Respostas corretas do quiz
+        const correctAnswers = {
+            'q1': 'x',    // xícara
+            'q2': 'x',    // enxada
+            'q3': 'ch',   // chuva
+            'q4': 's',    // casa (s entre vogais = som z)
+            'q5': 'ss',   // passo (manter som s)
+            'q6': 'g',    // gente (g antes de e)
+            'q7': 'j',    // jogo (j antes de o)
+            'q8': 'j',    // jeito (não existe geito)
+            'q9': 'ch',   // chocolate
+            'q10': 'j'    // jeito
+        };
+
+        // Verificar quiz
+        function checkQuiz() {
+            let score = 0;
+            const totalQuestions = 10;
+            let correctionsHTML = '';
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = `q${i}`;
+                const selectedAnswer = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedAnswer) {
+                    if (selectedAnswer.value === correctAnswers[questionName]) {
+                        score++;
+                        correctionsHTML += `<p class="correct">✅ Questão ${i}: Correta!</p>`;
+                    } else {
+                        correctionsHTML += `<p class="incorrect">❌ Questão ${i}: Incorreta. Resposta correta: ${correctAnswers[questionName].toUpperCase()}</p>`;
+                    }
+                } else {
+                    correctionsHTML += `<p class="incorrect">❌ Questão ${i}: Não respondida</p>`;
+                }
+            }
+            
+            const percentage = (score / totalQuestions) * 100;
+            let message = '';
+            
+            if (percentage >= 90) message = '🎉 Excelente! Você domina o assunto!';
+            else if (percentage >= 70) message = '👍 Muito bom! Quase lá!';
+            else if (percentage >= 50) message = '👌 Bom, mas precisa revisar!';
+            else message = '📚 Estude mais um pouco!';
+            
+            document.getElementById('score').innerHTML = 
+                `Você acertou ${score} de ${totalQuestions} questões (${percentage}%)<br><strong>${message}</strong>`;
+            
+            document.getElementById('corrections').innerHTML = correctionsHTML;
+            document.getElementById('quiz-result').style.display = 'block';
+            
+            // Rolagem suave para o resultado
+            document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reiniciar quiz
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById('quiz-result').style.display = 'none';
+        }
+
+        // Inicializar a primeira seção
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('x-ch');
+        });
+    </script>
+</body>
+</html>
